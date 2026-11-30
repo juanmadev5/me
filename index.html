@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Juan Manuel Velázquez — Software Developer</title>
   <meta name="description"
-    content="Software Developer especializado en Flutter, Android (Jetpack Compose), ASP.NET Core y soluciones Cloud." />
+    content="Software Developer specialized in Flutter, Android (Jetpack Compose), ASP.NET Core and Cloud solutions." />
 
   <!-- Open Graph / Social -->
   <meta property="og:title" content="Juan Manuel Velázquez — Software Developer" />
   <meta property="og:description"
-    content="Desarrollador enfocado en aplicaciones móviles, backend e infraestructura cloud." />
+    content="Developer focused on mobile applications, backend and cloud infrastructure." />
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/115042535?v=4" />
   <meta name="twitter:card" content="summary" />
 
-  <!-- Preconexión de fuentes -->
+  <!-- Font preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
@@ -31,7 +31,7 @@
     }
 
     :root {
-      /* Material 3 Dynamic Hue (Verde/Teal por defecto) */
+      /* Material 3 Dynamic Hue (Green/Teal by default) */
       --m3-hue: 100;
 
       /* Material 3 System Color Roles (Dark Theme) */
@@ -59,8 +59,23 @@
       --md-shape-corner-xl: 28px;
       --md-shape-corner-full: 9999px;
 
-      /* Stack tipográfico Google Material */
+      /* Google Material typography stack */
       --font-family: 'Google Sans', 'Product Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+      /* Type Scale — every font-size in the page maps to one of these */
+      --fs-2xs: 11px;
+      /* meta labels: section-label, exp-date */
+      --fs-xs: 12px;
+      /* chips & small links: tag, stack-group-title, cert-link, badge */
+      --fs-sm: 13px;
+      /* secondary text: exp-company, project-desc, cv-download */
+      --fs-md: 14px;
+      /* primary text: bio, link-item, exp-role, project-name */
+      --fs-lg: 16px;
+      /* role subtitle */
+      --fs-xl: 32px;
+      /* name heading */
+      --fs-xl-mobile: 26px;
     }
 
     body {
@@ -92,7 +107,7 @@
       margin-bottom: 16px;
     }
 
-    /* Avatar estilo M3 con borde suave de contorno */
+    /* M3-style avatar with soft outline border */
     .avatar {
       width: 64px;
       height: 64px;
@@ -103,7 +118,7 @@
     }
 
     header h1 {
-      font-size: 32px;
+      font-size: var(--fs-xl);
       font-weight: 600;
       letter-spacing: -0.5px;
       color: #fff;
@@ -111,29 +126,37 @@
     }
 
     header .role {
-      font-size: 16px;
+      font-size: var(--fs-lg);
       color: var(--md-sys-color-on-surface-variant);
       font-weight: 500;
     }
 
-    /* M3 Badge / Filter Chip Style */
+    /* M3 Badge / Status Pill Style */
     .badge {
       display: inline-flex;
       align-items: center;
-      font-size: 11px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--md-sys-color-on-primary-container);
-      background: var(--md-sys-color-primary-container);
-      border: 1px solid hsla(var(--m3-hue), 55%, 75%, 0.3);
-      border-radius: var(--md-shape-corner-small);
-      padding: 4px 12px;
+      gap: 8px;
+      font-size: var(--fs-xs);
+      color: var(--md-sys-color-on-surface-variant);
+      background: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline);
+      border-radius: var(--md-shape-corner-full);
+      padding: 6px 14px;
       margin-bottom: 16px;
-      font-weight: 600;
+      font-weight: 500;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--md-shape-corner-full);
+      background: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 3px hsla(var(--m3-hue), 55%, 75%, 0.18);
+      flex-shrink: 0;
     }
 
     header p {
-      font-size: 14px;
+      font-size: var(--fs-md);
       color: var(--md-sys-color-on-surface-variant);
       max-width: 560px;
       line-height: 1.75;
@@ -144,7 +167,7 @@
     }
 
     .section-label {
-      font-size: 11px;
+      font-size: var(--fs-2xs);
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--md-sys-color-primary);
@@ -159,7 +182,7 @@
     }
 
     .stack-group-title {
-      font-size: 12px;
+      font-size: var(--fs-xs);
       color: var(--md-sys-color-on-surface-variant);
       margin-bottom: 8px;
       font-weight: 500;
@@ -173,7 +196,7 @@
 
     /* M3 Assist Chips */
     .tag {
-      font-size: 12px;
+      font-size: var(--fs-xs);
       padding: 5px 12px;
       border-radius: var(--md-shape-corner-small);
       border: 1px solid var(--md-sys-color-outline);
@@ -208,7 +231,7 @@
     }
 
     .exp-role {
-      font-size: 14px;
+      font-size: var(--fs-md);
       font-weight: 600;
       color: var(--md-sys-color-on-surface);
       display: flex;
@@ -218,20 +241,20 @@
     }
 
     .exp-company {
-      font-size: 13px;
+      font-size: var(--fs-sm);
       color: var(--md-sys-color-on-surface-variant);
       margin-bottom: 2px;
     }
 
     .exp-date {
-      font-size: 11px;
+      font-size: var(--fs-2xs);
       color: var(--md-sys-color-on-surface-variant);
       opacity: 0.8;
       letter-spacing: 0.04em;
     }
 
     .cert-link {
-      font-size: 12px;
+      font-size: var(--fs-xs);
       color: var(--md-sys-color-primary);
       text-decoration: none;
       font-weight: 600;
@@ -247,7 +270,7 @@
     .project-card {
       background: var(--md-sys-color-surface-container-low);
       border: 1px solid var(--md-sys-color-outline);
-      border-radius: var(--md-shape-corner-large);
+      border-radius: var(--md-shape-corner-medium);
       padding: 20px 22px;
       text-decoration: none;
       display: block;
@@ -262,7 +285,7 @@
     }
 
     .project-name {
-      font-size: 15px;
+      font-size: var(--fs-md);
       font-weight: 600;
       color: #fff;
       margin-bottom: 6px;
@@ -272,7 +295,7 @@
     }
 
     .project-desc {
-      font-size: 13px;
+      font-size: var(--fs-sm);
       color: var(--md-sys-color-on-surface-variant);
       line-height: 1.6;
     }
@@ -289,7 +312,7 @@
       gap: 12px;
       text-decoration: none;
       color: var(--md-sys-color-on-surface-variant);
-      font-size: 14px;
+      font-size: var(--fs-md);
       font-weight: 500;
       padding: 4px 8px;
       border-radius: var(--md-shape-corner-medium);
@@ -340,7 +363,7 @@
       border: none;
       background: var(--md-sys-color-primary);
       color: var(--md-sys-color-on-primary);
-      font-size: 13px;
+      font-size: var(--fs-sm);
       font-weight: 600;
       text-decoration: none;
       transition: opacity 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
@@ -361,7 +384,7 @@
 
     @media (max-width: 480px) {
       header h1 {
-        font-size: 26px;
+        font-size: var(--fs-xl-mobile);
       }
 
       .container {
@@ -383,115 +406,167 @@
           <p class="role">Software Developer</p>
         </div>
       </div>
-      <div class="badge">Disponible para proyectos</div>
+      <div class="badge"><span class="badge-dot"></span>Available for freelance projects</div>
       <p>
-        Especializado en el desarrollo multiplataforma con Flutter y aplicaciones web con Angular. 
-        Cuento con experiencia en infraestructura cloud en AWS (RDS, EC2, ECR) y soporte técnico, integrando fundamentos teóricos y ejecución práctica en entornos TI.
+        Software developer working across mobile, web and backend application.<br>
+        I enjoy building personal projects to explore software architecture, system design and cloud infrastructure,
+        while professionally developing solutions across multiple platforms.
       </p>
     </header>
 
     <section>
-      <p class="section-label">Experiencia</p>
+      <p class="section-label">Experience</p>
+
       <div class="exp-item">
         <div class="exp-dot"></div>
+
         <div class="exp-content">
-          <p class="exp-role">Desarrollador Flutter</p>
-          <p class="exp-company">CLT S.A. • Mariano Roque Alonso, Paraguay</p>
-          <p class="exp-date">Febrero 2026 — actual &nbsp;·&nbsp; Híbrido</p>
+          <p class="exp-role">Software Developer</p>
+
+          <p class="exp-company">
+            CLT S.A. • Mariano Roque Alonso, Paraguay
+          </p>
+
+          <p class="exp-date">
+            February 2026 — Present · Hybrid
+          </p>
+
+          <p class="project-desc" style="margin-top:8px;">
+            Started working on Flutter applications and gradually expanded responsibilities across web and backend
+            development, contributing to mobile, web and server-side solutions.
+          </p>
         </div>
       </div>
     </section>
 
     <section>
-      <p class="section-label">Proyecto destacado</p>
+      <p class="section-label">Featured projects</p>
       <a class="project-card" href="https://github.com/juanmadev5/fix-log" target="_blank" rel="noopener">
         <p class="project-name">
           fix_log
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M2 10L10 2M10 2H5M10 2V7" stroke="#888" stroke-width="1.2" stroke-linecap="round"
+            <path d="M2 10L10 2M10 2H5M10 2V7" stroke="var(--md-sys-color-on-surface-variant)" stroke-width="1.2" stroke-linecap="round"
               stroke-linejoin="round" />
           </svg>
         </p>
         <p class="project-desc">
-          Aplicación de gestión para técnicos y prestadores de servicios.
-          Permite registrar clientes, reportes de trabajo y gastos operativos, con datos completamente aislados por
-          usuario.
+          Management application for technicians and service providers.
+          It allows registering clients, work reports and operating expenses, with data fully isolated per
+          user.
         </p>
         <p class="exp-date" style="margin-top: 6px;">ASP.NET Core • Flutter</p>
+      </a>
+      <a class="project-card" style="margin-top: 8px;" href="https://github.com/juanmadev5/inventory-system-api"
+        target="_blank" rel="noopener">
+        <p class="project-name">
+          inventory-system-api
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 10L10 2M10 2H5M10 2V7" stroke="var(--md-sys-color-on-surface-variant)" stroke-width="1.2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </p>
+        <p class="project-desc">
+          Inventory Management API — catalog, stock movements, purchase/sales orders, cycle counts, reporting, and
+          webhooks.
+        </p>
+        <p class="exp-date" style="margin-top: 6px;">Spring Boot • Java</p>
       </a>
     </section>
 
     <section>
-      <p class="section-label">Formación &amp; certificaciones</p>
+      <p class="section-label">Education &amp; certifications</p>
       <div class="exp-item">
         <div class="exp-dot"></div>
         <div class="exp-content">
-          <p class="exp-role">Ingeniería Informática</p>
+          <p class="exp-role">Computer Engineering</p>
           <p class="exp-company">Universidad de la Integración de las Américas</p>
-          <p class="exp-date">En curso • Tercer año</p>
+          <p class="exp-date">In progress • Third year</p>
         </div>
       </div>
       <div class="exp-item">
         <div class="exp-dot"></div>
         <div class="exp-content">
           <p class="exp-role">
-            IT Essentials (ITE)
+            IT Essentials
             <a class="cert-link"
-              href="https://drive.google.com/file/d/1sImG1h9bgHhVx19lKnm-tGF152YNK7ar/view?usp=sharing" target="_blank"
-              rel="noopener">Ver certificado ↗</a>
+              href="https://1drv.ms/b/c/9a678e985c9ac7f9/IQAX7GFJ_9fXRJDKX8w73PjlAYe33CUY9DrLmSntoCVOyrs?e=eeChND"
+              target="_blank" rel="noopener">View certificate ↗</a>
           </p>
           <p class="exp-company">Cisco Networking Academy - Universidad Del Cono Sur de las Américas</p>
-          <p class="exp-date">Octubre 2025 — Febrero 2026</p>
+          <p class="exp-date">October 2025 — February 2026</p>
         </div>
       </div>
     </section>
 
     <section>
       <p class="section-label">Stack</p>
+
       <div class="stack-group">
-        <p class="stack-group-title">Frameworks</p>
+        <p class="stack-group-title">Mobile & Frontend</p>
         <div class="tags">
-          <span class="tag">Android Jetpack Compose</span>
           <span class="tag">Flutter</span>
+          <span class="tag">Jetpack Compose</span>
           <span class="tag">Angular</span>
+        </div>
+      </div>
+
+      <div class="stack-group">
+        <p class="stack-group-title">Backend</p>
+        <div class="tags">
           <span class="tag">ASP.NET Core</span>
           <span class="tag">Spring Boot</span>
         </div>
       </div>
+
       <div class="stack-group">
-        <p class="stack-group-title">Lenguajes</p>
+        <p class="stack-group-title">Languages</p>
         <div class="tags">
           <span class="tag">Dart</span>
+          <span class="tag">C#</span>
           <span class="tag">Java</span>
           <span class="tag">Kotlin</span>
           <span class="tag">TypeScript</span>
-          <span class="tag">C#</span>
         </div>
       </div>
+
       <div class="stack-group">
-        <p class="stack-group-title">Cloud / Infraestructura</p>
+        <p class="stack-group-title">Databases</p>
+        <div class="tags">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Oracle Database</span>
+        </div>
+      </div>
+
+      <div class="stack-group">
+        <p class="stack-group-title">Cloud & DevOps</p>
         <div class="tags">
           <span class="tag">AWS</span>
           <span class="tag">Docker</span>
           <span class="tag">Linux</span>
-          <span class="tag">Windows</span>
+        </div>
+      </div>
+
+      <div class="stack-group">
+        <p class="stack-group-title">Identity & Security</p>
+        <div class="tags">
+          <span class="tag">Keycloak</span>
         </div>
       </div>
     </section>
 
     <section>
-      <p class="section-label">Curriculum Vitae</p>
+      <p class="section-label">Resume</p>
       <a class="cv-download" href="docs/CV-Juan-Manuel-Velázquez.pdf" download>
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-width="1.5"
           stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
         </svg>
-        Descargar CV
+        Download CV
       </a>
     </section>
 
     <section>
-      <p class="section-label">Contacto</p>
+      <p class="section-label">Contact</p>
       <div class="links">
         <a class="link-item" href="https://github.com/juanmadev5" target="_blank" rel="noopener">
           <div class="link-icon">
@@ -506,7 +581,7 @@
           <div class="link-icon">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path
-                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
             </svg>
           </div>
           linkedin.com/in/juanmadev5
